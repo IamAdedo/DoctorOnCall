@@ -23,3 +23,23 @@ export type {
   TriageTemplateStatus,
   Urgency,
 } from './triage.js';
+export {
+  authSessionSchema,
+  otpCodeSchema,
+  otpRequestSchema,
+  otpVerifySchema,
+  phoneNumberSchema,
+  refreshTokenRequestSchema,
+  roleSchema,
+  staffLoginSchema,
+} from './auth.js';
+export type {
+  AuthSession,
+  OtpCode,
+  OtpRequest,
+  OtpVerifyRequest,
+  PhoneNumber,
+  RefreshTokenRequest,
+  Role,
+  StaffLoginRequest,
+} from './auth.js';
