@@ -7,6 +7,21 @@ export {
   TriageTemplateStateError,
   validateTriageTemplate,
 } from './triage/validation.js';
+export {
+  advanceTriageSession,
+  answerQuestion,
+  maxUrgency,
+  startTriageSession,
+  TriageSessionError,
+  URGENCY_ORDER,
+} from './triage/engine.js';
+export type {
+  EffectiveOutcome,
+  RedFlagEscalation,
+  TriageAnswerRecord,
+  TriageSession,
+  TriageSessionErrorCode,
+} from './triage/engine.js';
 export type {
   TemplateValidationError,
   TemplateValidationErrorCode,
