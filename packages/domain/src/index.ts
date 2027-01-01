@@ -1,3 +1,42 @@
+export {
+  evaluateLoginAttempt,
+  initialLoginLockoutState,
+  LOGIN_LOCK_MS,
+  LOGIN_MAX_FAILED_ATTEMPTS,
+  recordFailedLogin,
+  recordSuccessfulLogin,
+} from './auth/login.js';
+export type { LoginLockoutState } from './auth/login.js';
+export {
+  evaluateOtpRequestQuota,
+  issueOtp,
+  OTP_MAX_ATTEMPTS,
+  OTP_TTL_MS,
+  OtpError,
+  verifyOtp,
+} from './auth/otp.js';
+export type {
+  OtpChallenge,
+  OtpDigestFn,
+  OtpQuotaResult,
+  OtpVerifyStatus,
+} from './auth/otp.js';
+export { InvalidPhoneError, normalizePhone } from './auth/phone.js';
+export {
+  ACCESS_TOKEN_TTL_MS,
+  evaluateRefreshPresentation,
+  isAccessTokenExpired,
+  issueAccessToken,
+  RefreshTokenError,
+  revokeRefreshFamily,
+  rotateRefreshToken,
+} from './auth/tokens.js';
+export type {
+  AccessTokenSketch,
+  RefreshPresentation,
+  RefreshTokenRecord,
+  RefreshTokenStatus,
+} from './auth/tokens.js';
 export { classifySms } from './sms/segmentation.js';
 export type { SmsClassification, SmsEncoding } from './sms/segmentation.js';
 export {
