@@ -33,6 +33,8 @@ export {
   roleSchema,
   staffLoginSchema,
 } from './auth.js';
+export { featureFlagOverrideSchema, featureFlagSchema } from './flags.js';
+export type { FeatureFlag, FeatureFlagOverride } from './flags.js';
 export type {
   AuthSession,
   OtpCode,
