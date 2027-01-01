@@ -8,7 +8,8 @@ services:
       POSTGRES_PASSWORD: doctoroncall
       POSTGRES_DB: doctoroncall
     ports:
-      - '5432:5432'
+      # Host port 55432 avoids clashing with other local Postgres instances on 5432/5433.
+      - '55432:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// A tenant: clinic, laboratory, pharmacy, program, or the platform itself.
+model Organisation {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  /// clinic | lab | pharmacy | program | platform (validated at the API boundary)
+  type      String
+  timezone  String   @default("Africa/Lagos")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users    User[]
+  patients Patient[]
+}
+
+model User {
+  id             String        @id @default(uuid()) @db.Uuid
+  phone          String        @unique
+  passwordHash   String?
+  role           String
+  displayName    String?
+  organisationId String?       @db.Uuid
+  organisation   Organisation? @relation(fields: [organisationId], references: [id], onDelete: SetNull)
+  isActive       Boolean       @default(true)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([organisationId])
+}
+
+/// Registered patient (FR-PAT-01). The id is client-generated so registrations
+/// created offline keep their identity through sync.
+model Patient {
+  id               String        @id
+  fullName         String
+  phone            String
+  sex              String?
+  dateOfBirth      DateTime?     @db.Date
+  ageEstimateYears Int?
+  location         String?
+  language         String
+  /// NIN is stored encrypted (never plaintext), displayed masked (FR-PAT-03).
+  ninCiphertext    String?
+  organisationId   String?       @db.Uuid
+  organisation     Organisation? @relation(fields: [organisationId], references: [id], onDelete: SetNull)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([phone])
+  @@index([organisationId])
+}
+
+/// Append-only audit trail (FR-AUD-01). PHI access, mutations, exports, admin changes.
+model AuditEvent {
+  id          String   @id @default(uuid()) @db.Uuid
+  actorUserId String?
+  actorRole   String?
+  action      String
+  entityType  String?
+  entityId    String?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([actorUserId])
+}
+
+/// Canonical synced entity state (FR-SYNC-02/03). The change log below is the feed;
+/// this table is the current snapshot per entity, keyed by (entityType, entityId).
+model SyncEntity {
+  entityType     String
+  entityId       String
+  version        Int
+  deleted        Boolean   @default(false)
+  data           Json
+  organisationId String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@id([entityType, entityId])
+  @@index([organisationId])
+}
+
+/// Ordered server change feed for pull-based sync (FR-SYNC-03).
+/// serverVersion is a gapless-in-practice sequence assigned at insert time.
+model SyncChangeLog {
+  serverVersion  BigInt   @id @default(autoincrement())
+  entityType     String
+  entityId       String
+  op             String
+  version        Int
+  tombstone      Boolean
+  payload        Json?
+  organisationId String?
+  createdAt      DateTime @default(now())
+
+  @@index([entityType, entityId])
+}
+
+/// Idempotency ledger: one stored result per client operation id (FR-SYNC-05).
+model ProcessedOperation {
+  opId      String   @id
+  result    Json
+  createdAt DateTime @default(now())
+}
