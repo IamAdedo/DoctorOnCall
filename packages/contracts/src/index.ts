@@ -48,6 +48,8 @@ export {
   syncPushRequestSchema,
   syncPushResponseSchema,
 } from './sync.js';
+export { deviceEnrollRequestSchema, deviceEnrollResponseSchema } from './device.js';
+export type { DeviceEnrollRequest, DeviceEnrollResponse } from './device.js';
 export type {
   SyncAckRequest,
   SyncChange,
