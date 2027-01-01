@@ -37,6 +37,28 @@ export { featureFlagOverrideSchema, featureFlagSchema } from './flags.js';
 export type { FeatureFlag, FeatureFlagOverride } from './flags.js';
 export { ninSchema, patientCreateSchema, patientSchema, sexSchema } from './patient.js';
 export type { Nin, Patient, PatientCreateInput, Sex } from './patient.js';
+export {
+  syncAckRequestSchema,
+  syncChangeSchema,
+  syncEntityTypeSchema,
+  syncOpKindSchema,
+  syncOpResultSchema,
+  syncOperationSchema,
+  syncPullResponseSchema,
+  syncPushRequestSchema,
+  syncPushResponseSchema,
+} from './sync.js';
+export type {
+  SyncAckRequest,
+  SyncChange,
+  SyncEntityType,
+  SyncOperation,
+  SyncOpKind,
+  SyncOpResult,
+  SyncPullResponse,
+  SyncPushRequest,
+  SyncPushResponse,
+} from './sync.js';
 export type {
   AuthSession,
   OtpCode,
