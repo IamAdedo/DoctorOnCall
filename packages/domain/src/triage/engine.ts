@@ -5,7 +5,7 @@ import type {
   TriageOutcome,
   TriageTemplate,
   Urgency,
-} from '@telafiya/contracts';
+} from '@doctoroncall/contracts';
 
 /**
  * Pure triage session engine (FR-TRI-04/05/06).

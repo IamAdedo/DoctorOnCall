@@ -1,4 +1,4 @@
-import { triageTemplateSchema, type TriageTemplate } from '@telafiya/contracts';
+import { triageTemplateSchema, type TriageTemplate } from '@doctoroncall/contracts';
 
 /**
  * Test fixture template (NOT clinical content - a structural sample used by specs).

@@ -259,7 +259,7 @@ importers:
 
   packages/domain:
     dependencies:
-      '@telafiya/contracts':
+      '@doctoroncall/contracts':
         specifier: workspace:*
         version: link:../contracts
     devDependencies:
@@ -275,7 +275,7 @@ importers:
 
   packages/sync-client:
     dependencies:
-      '@telafiya/contracts':
+      '@doctoroncall/contracts':
         specifier: workspace:*
         version: link:../contracts
     devDependencies:

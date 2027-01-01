@@ -3,7 +3,7 @@ import {
   type SyncEntityType,
   type SyncOpKind,
   type SyncOperation,
-} from '@telafiya/contracts';
+} from '@doctoroncall/contracts';
 
 /** Current wire schema version emitted by this client. */
 export const CURRENT_SCHEMA_VERSION = 1;

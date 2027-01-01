@@ -1,4 +1,4 @@
-import type { SyncOperation } from '@telafiya/contracts';
+import type { SyncOperation } from '@doctoroncall/contracts';
 
 /**
  * Durable outbox abstraction (FR-SYNC-02). The in-memory implementation keeps the

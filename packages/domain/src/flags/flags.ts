@@ -1,4 +1,4 @@
-import type { FeatureFlag, FeatureFlagOverride, Role } from '@telafiya/contracts';
+import type { FeatureFlag, FeatureFlagOverride, Role } from '@doctoroncall/contracts';
 
 /**
  * Deterministic feature-flag evaluation (FR-FLAG-01).

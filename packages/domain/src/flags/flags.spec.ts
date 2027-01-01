@@ -1,4 +1,4 @@
-import type { FeatureFlag } from '@telafiya/contracts';
+import type { FeatureFlag } from '@doctoroncall/contracts';
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {

@@ -1,4 +1,4 @@
-import { roleSchema, type Role } from '@telafiya/contracts';
+import { roleSchema, type Role } from '@doctoroncall/contracts';
 
 /**
  * Role-based access policy (FR-AUTH-05, PRD 11.3).

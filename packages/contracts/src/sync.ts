@@ -5,7 +5,7 @@ import { z } from 'zod';
  *
  * Devices push operations with client-generated UUID idempotency keys and pull an
  * ordered, tombstoned change feed. The server is authoritative after sync; conflict
- * policies per entity are defined in `@telafiya/sync-client`.
+ * policies per entity are defined in `@doctoroncall/sync-client`.
  */
 
 export const syncEntityTypeSchema = z.enum([

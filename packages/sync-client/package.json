@@ -1,5 +1,5 @@
 {
-  "name": "@telafiya/sync-client",
+  "name": "@doctoroncall/sync-client",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@telafiya/contracts": "workspace:*"
+    "@doctoroncall/contracts": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

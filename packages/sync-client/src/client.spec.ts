@@ -4,7 +4,7 @@ import type {
   SyncOperation,
   SyncPullResponse,
   SyncPushResponse,
-} from '@telafiya/contracts';
+} from '@doctoroncall/contracts';
 import { describe, expect, it } from 'vitest';
 import {
   InMemoryCursorStore,

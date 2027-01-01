@@ -1,4 +1,4 @@
-import { triageTemplateSchema, type TriageTemplate } from '@telafiya/contracts';
+import { triageTemplateSchema, type TriageTemplate } from '@doctoroncall/contracts';
 import { describe, expect, it } from 'vitest';
 import {
   advanceTriageSession,

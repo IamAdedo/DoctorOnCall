@@ -1,4 +1,4 @@
-import type { Role } from '@telafiya/contracts';
+import type { Role } from '@doctoroncall/contracts';
 import { describe, expect, it } from 'vitest';
 import { ALL_PERMISSIONS, ALL_ROLES, decideAccess } from './rbac.js';
 

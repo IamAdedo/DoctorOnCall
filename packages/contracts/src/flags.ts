@@ -3,7 +3,7 @@ import { roleSchema } from './auth.js';
 
 /**
  * Feature flag configuration (FR-FLAG-01, FR-ADM-03). Evaluation semantics
- * (precedence, deterministic rollout bucketing) live in `@telafiya/domain`.
+ * (precedence, deterministic rollout bucketing) live in `@doctoroncall/domain`.
  */
 
 export const featureFlagSchema = z

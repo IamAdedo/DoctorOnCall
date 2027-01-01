@@ -1,5 +1,5 @@
 {
-  "name": "@telafiya/domain",
+  "name": "@doctoroncall/domain",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@telafiya/contracts": "workspace:*"
+    "@doctoroncall/contracts": "workspace:*"
   },
   "devDependencies": {
     "fast-check": "^4.0.0",

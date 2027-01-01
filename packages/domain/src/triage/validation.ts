@@ -3,7 +3,7 @@ import type {
   TriageNode,
   TriageOutcome,
   TriageTemplate,
-} from '@telafiya/contracts';
+} from '@doctoroncall/contracts';
 
 /**
  * Template validation (FR-TRI-02) and immutable publishing (FR-TRI-03).

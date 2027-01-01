@@ -7,7 +7,7 @@ import {
   type SyncPullResponse,
   type SyncPushRequest,
   type SyncPushResponse,
-} from '@telafiya/contracts';
+} from '@doctoroncall/contracts';
 import { conflictPolicyFor, type ConflictPolicy } from './conflict.js';
 import { Outbox } from './outbox.js';
 

@@ -5,7 +5,7 @@ import { z } from 'zod';
  *
  * This module defines the *shape* of a template. Graph semantics (reachability,
  * termination, red-flag escalation targets, translations) are validated by the
- * domain layer (`@telafiya/domain` triage validation, FR-TRI-02).
+ * domain layer (`@doctoroncall/domain` triage validation, FR-TRI-02).
  */
 
 export const urgencySchema = z.enum([

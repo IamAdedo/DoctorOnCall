@@ -1,4 +1,4 @@
-import type { TriageTemplate } from '@telafiya/contracts';
+import type { TriageTemplate } from '@doctoroncall/contracts';
 import { describe, expect, it } from 'vitest';
 import { sampleCatalogs, sampleLocales, sampleTemplate } from './fixtures.js';
 import {

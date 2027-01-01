@@ -1,4 +1,4 @@
-import type { SyncEntityType } from '@telafiya/contracts';
+import type { SyncEntityType } from '@doctoroncall/contracts';
 
 /**
  * Per-entity conflict policies (FR-SYNC-04, PRD 10.5).
