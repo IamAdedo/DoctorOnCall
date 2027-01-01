@@ -47,6 +47,9 @@ describe('FR-PAT contracts', () => {
         id: 'pat_1',
         ...minimal,
         sex: 'female',
+        dateOfBirth: null,
+        ageEstimateYears: null,
+        location: null,
         createdAt: '2026-12-20T09:00:00.000Z',
       }).success,
     ).toBe(true);
