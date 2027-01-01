@@ -35,6 +35,8 @@ export {
 } from './auth.js';
 export { featureFlagOverrideSchema, featureFlagSchema } from './flags.js';
 export type { FeatureFlag, FeatureFlagOverride } from './flags.js';
+export { ninSchema, patientCreateSchema, patientSchema, sexSchema } from './patient.js';
+export type { Nin, Patient, PatientCreateInput, Sex } from './patient.js';
 export type {
   AuthSession,
   OtpCode,
