@@ -40,6 +40,10 @@ describe('FR-PAT contracts', () => {
     expect(ninSchema.safeParse('12345678901').success).toBe(true);
   });
 
+  it('accepts the request-only confirmDuplicate flag', () => {
+    expect(patientCreateSchema.safeParse({ ...minimal, confirmDuplicate: true }).success).toBe(true);
+  });
+
   it('rejects unknown fields and describes a stored patient', () => {
     expect(patientCreateSchema.safeParse({ ...minimal, bloodGroup: 'O+' }).success).toBe(false);
     expect(

@@ -23,6 +23,8 @@ export const patientCreateSchema = z
     location: z.string().trim().min(1).max(200).optional(),
     language: z.string().trim().min(2).max(16),
     nin: ninSchema.optional(),
+    /** Request-only: proceed despite a duplicate warning (FR-PAT-02). Never stored. */
+    confirmDuplicate: z.boolean().optional(),
   })
   .strict();
 export type PatientCreateInput = z.infer<typeof patientCreateSchema>;
