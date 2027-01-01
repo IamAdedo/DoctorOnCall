@@ -37,6 +37,21 @@ export type {
   RefreshTokenRecord,
   RefreshTokenStatus,
 } from './auth/tokens.js';
+export {
+  ConsentError,
+  evaluateConsent,
+  grantConsent,
+  hasChannelConsent,
+  withdrawConsent,
+} from './access/consent.js';
+export type {
+  ConsentPurpose,
+  ConsentRecord,
+  GrantConsentInput,
+  MessagingChannel,
+} from './access/consent.js';
+export { ALL_PERMISSIONS, ALL_ROLES, decideAccess } from './access/rbac.js';
+export type { AccessDecision, Permission } from './access/rbac.js';
 export { classifySms } from './sms/segmentation.js';
 export type { SmsClassification, SmsEncoding } from './sms/segmentation.js';
 export {
