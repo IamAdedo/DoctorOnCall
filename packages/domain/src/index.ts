@@ -54,6 +54,18 @@ export {
   rolloutBucket,
 } from './flags/flags.js';
 export type { FlagEvaluationContext } from './flags/flags.js';
+export {
+  findDuplicateCandidates,
+  normalizeNameForMatch,
+  scoreIdentityMatch,
+} from './patients/dedupe.js';
+export type {
+  DuplicateCandidate,
+  DuplicateVerdict,
+  IdentityMatch,
+  PatientIdentityInput,
+  StoredPatientIdentity,
+} from './patients/dedupe.js';
 export { classifySms } from './sms/segmentation.js';
 export type { SmsClassification, SmsEncoding } from './sms/segmentation.js';
 export {
