@@ -30,10 +30,63 @@ model User {
   organisationId String?       @db.Uuid
   organisation   Organisation? @relation(fields: [organisationId], references: [id], onDelete: SetNull)
   isActive       Boolean       @default(true)
+  failedLoginAttempts Int      @default(0)
+  lockedUntil    DateTime?
+  lastFailedAt   DateTime?
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
 
+  devices      Device[]
+  refreshTokens RefreshToken[]
+
   @@index([organisationId])
+}
+
+/// Phone-OTP challenges (FR-AUTH-01/02). Only digests of codes are stored.
+model OtpChallenge {
+  id          String   @id @default(uuid()) @db.Uuid
+  phone       String
+  digest      String
+  attempts    Int      @default(0)
+  maxAttempts Int      @default(5)
+  consumed    Boolean  @default(false)
+  invalidated Boolean  @default(false)
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([phone, createdAt])
+}
+
+/// Rotating refresh tokens grouped by login-session family (FR-AUTH-04).
+model RefreshToken {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @db.Uuid
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  familyId     String
+  tokenHash    String   @unique
+  status       String   @default("active")
+  replacedById String?
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([familyId])
+}
+
+/// Enrolled clinic/patient device with a revocable credential (FR-AUTH-06, FR-SYNC-01).
+model Device {
+  id             String    @id @default(uuid()) @db.Uuid
+  userId         String?   @db.Uuid
+  user           User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  label          String?
+  platform       String?
+  credentialHash String    @unique
+  isRevoked      Boolean   @default(false)
+  lastSeenAt     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([userId])
 }
 
 /// Registered patient (FR-PAT-01). The id is client-generated so registrations
