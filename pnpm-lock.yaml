@@ -200,6 +200,12 @@ importers:
 
   apps/api:
     dependencies:
+      '@doctoroncall/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@doctoroncall/db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@nestjs/common':
         specifier: ^12.7.3
         version: 12.7.3(reflect-metadata@0.2.2)(rxjs@7.8.2)

@@ -1,13 +1,26 @@
 import { Module } from '@nestjs/common';
 import { HealthController } from './health/health.controller';
 import { READINESS_CHECKS, type ReadinessCheck } from './health/readiness';
-
-// Infrastructure checks (database, storage, queue) are added in M2 when those
-// dependencies exist; the process check exercises the mechanism from M0.
-const defaultReadinessChecks: ReadinessCheck[] = [{ name: 'process', check: () => true }];
+import { PrismaModule } from './prisma/prisma.module';
+import { PrismaService } from './prisma/prisma.service';
 
 @Module({
+  imports: [PrismaModule],
   controllers: [HealthController],
-  providers: [{ provide: READINESS_CHECKS, useValue: defaultReadinessChecks }],
+  providers: [
+    {
+      provide: READINESS_CHECKS,
+      useFactory: (prisma: PrismaService): ReadinessCheck[] => {
+        const checks: ReadinessCheck[] = [{ name: 'process', check: () => true }];
+        // The database check joins readiness only when a database is configured
+        // (production and integration tests); the M0 skeleton boots without one.
+        if (process.env.DATABASE_URL) {
+          checks.push({ name: 'database', check: () => prisma.ping() });
+        }
+        return checks;
+      },
+      inject: [PrismaService],
+    },
+  ],
 })
 export class AppModule {}
