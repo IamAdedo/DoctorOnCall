@@ -273,6 +273,19 @@ importers:
         specifier: ^3.0.0
         version: 3.2.7(@types/node@26.6.12)
 
+  packages/sync-client:
+    dependencies:
+      '@telafiya/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+    devDependencies:
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.0
+        version: 3.2.7(@types/node@26.6.12)
+
 packages:
 
   '@borewit/text-codec@0.2.3':
