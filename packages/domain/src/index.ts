@@ -15,12 +15,7 @@ export {
   OtpError,
   verifyOtp,
 } from './auth/otp.js';
-export type {
-  OtpChallenge,
-  OtpDigestFn,
-  OtpQuotaResult,
-  OtpVerifyStatus,
-} from './auth/otp.js';
+export type { OtpChallenge, OtpDigestFn, OtpQuotaResult, OtpVerifyStatus } from './auth/otp.js';
 export { InvalidPhoneError, normalizePhone } from './auth/phone.js';
 export {
   ACCESS_TOKEN_TTL_MS,
@@ -52,6 +47,13 @@ export type {
 } from './access/consent.js';
 export { ALL_PERMISSIONS, ALL_ROLES, decideAccess } from './access/rbac.js';
 export type { AccessDecision, Permission } from './access/rbac.js';
+export {
+  createFeatureFlag,
+  evaluateFeatureFlag,
+  FeatureFlagError,
+  rolloutBucket,
+} from './flags/flags.js';
+export type { FlagEvaluationContext } from './flags/flags.js';
 export { classifySms } from './sms/segmentation.js';
 export type { SmsClassification, SmsEncoding } from './sms/segmentation.js';
 export {
