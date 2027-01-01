@@ -14,9 +14,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     super({
       datasources: {
         db: {
-          url:
-            process.env.DATABASE_URL ??
-            'postgresql://unused:unused@localhost:5432/unused',
+          url: process.env.DATABASE_URL ?? 'postgresql://unused:unused@localhost:5432/unused',
         },
       },
     });

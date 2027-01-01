@@ -2,10 +2,11 @@ import { Module } from '@nestjs/common';
 import { HealthController } from './health/health.controller';
 import { READINESS_CHECKS, type ReadinessCheck } from './health/readiness';
 import { PrismaModule } from './prisma/prisma.module';
+import { SyncModule } from './sync/sync.module';
 import { PrismaService } from './prisma/prisma.service';
 
 @Module({
-  imports: [PrismaModule],
+  imports: [PrismaModule, SyncModule],
   controllers: [HealthController],
   providers: [
     {

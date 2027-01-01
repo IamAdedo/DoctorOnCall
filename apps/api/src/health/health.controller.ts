@@ -1,10 +1,6 @@
 import { Controller, Get, Inject, Res } from '@nestjs/common';
 import type { Response } from 'express';
-import {
-  READINESS_CHECKS,
-  type ReadinessCheck,
-  type ReadinessResponse,
-} from './readiness';
+import { READINESS_CHECKS, type ReadinessCheck, type ReadinessResponse } from './readiness';
 
 @Controller()
 export class HealthController {
