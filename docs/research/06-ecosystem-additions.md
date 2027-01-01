@@ -49,7 +49,7 @@ Evaluated because the PRE proposed a third-party EHR as the clinical record.
 | **Bahmni** | Hospital suite packaging OpenMRS + OpenELIS (lab) + Odoo (billing) + dcm4chee (imaging) | Heavy; good for hospitals, too much for a clinic-first product |
 | **HAPI FHIR** | FHIR server/interoperability toolkit (Java), not an EHR | Optional FHIR sidecar if a deployment needs a standards endpoint |
 
-**Adopted strategy:** Telafiya's own Postgres record core is the system of record (required
+**Adopted strategy:** DoctorOnCall's own Postgres record core is the system of record (required
 for offline-first sync), with a FHIR R4 mapping/export layer and an optional external-EHR
 adapter per deployment. This preserves the PRE's interoperability goal without making the
 offline sync depend on a third-party EHR.

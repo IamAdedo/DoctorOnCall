@@ -1,9 +1,9 @@
-# Product Requirements Document (PRD) - Telafiya
+# Product Requirements Document (PRD) - DoctorOnCall
 
-**Product:** Telafiya - Integrated Multi-Channel Telemedicine Platform
+**Product:** DoctorOnCall - Integrated Multi-Channel Telemedicine Platform
 **Tagline:** "Healthcare, just a WhatsApp message away" - even when the network is not.
 **Document type:** Product Requirements Document
-**Version:** 0.3 (merged)
+**Version:** 0.4 (renamed to DoctorOnCall)
 **Status:** Draft for review
 **Date:** 2026-12-20
 **Owner:** Product owner (TBD) - **Engineering:** TBD
@@ -17,6 +17,7 @@
 | 0.1 | 2026-12-20 | Initial comprehensive draft: SMS/USSD channels, offline sync, triage, TDD strategy. |
 | 0.2 | 2026-12-20 | Added WhatsApp Business Platform as a first-class channel (provisional). |
 | 0.3 | 2026-12-20 | **Merged** the WhatsApp PRD v1.0 and the multi-channel PRE v1: added Telegram, patient mobile app, patient web portal, clinician/lab/pharmacy/support/finance portals, payments (Paystack/Flutterwave), laboratory and pharmacy workflows, EHR/FHIR strategy, secure channel linking, business model, and expanded roles. All source-document features are in scope, prioritised into phases. |
+| 0.4 | 2027-01-01 | Renamed product, repository packages (`@doctoroncall/*`, root `doctoroncall`) and infra identifiers to **DoctorOnCall** per product-owner decision. Telafiya remains a researched alternative (Section 19). |
 
 > **Merge note.** Every feature in both source documents is retained ("we are doing all"),
 > but placed in a phase. The engineering core from v0.2 (offline sync, TDD, NFR budgets,
@@ -59,7 +60,7 @@ Only **four** items conflicted with earlier decisions. None requires a stack cha
 3. **EHR strategy - PRE proposes a third-party EHR (OpenMRS/OpenEMR/Bahmni/HAPI FHIR)
    as the clinical record system.** This conflicts with the offline-first sync design,
    where our platform must be the system of record that devices reconcile against.
-   **Reconciled:** Telafiya owns a minimal clinical record core (Section 9) with a
+   **Reconciled:** DoctorOnCall owns a minimal clinical record core (Section 9) with a
    **FHIR R4 interoperability layer** and an optional external-EHR adapter for
    deployments that already run one. HAPI FHIR can be deployed as an interoperability
    sidecar if required. No stack change.
@@ -93,7 +94,7 @@ Only **four** items conflicted with earlier decisions. None requires a stack cha
 
 ## 1. Summary
 
-Telafiya is an integrated multi-channel telemedicine platform for tropical, low-resource
+DoctorOnCall is an integrated multi-channel telemedicine platform for tropical, low-resource
 and developing regions. Patients reach care through the channels they already use -
 **WhatsApp, Telegram, SMS, USSD** - or the **mobile app / web portal**, while clinics use
 an **offline-capable app** that keeps working when the internet does not. Clinicians,
@@ -127,7 +128,7 @@ and all channels share one patient identity and one conversation model.
 | Languages | English + Hausa, Yoruba, Igbo, Nigerian Pidgin |
 | Testing | Vitest, Playwright, Detox - TDD by default |
 | Team/timeline | Solo dev: MVP 4-6 months, full ecosystem ~18 months |
-| Name | Telafiya (recommended; "onCall" is only an internal codename) |
+| Name | DoctorOnCall (adopted 2027-01-01 for product, repo and `@doctoroncall/*` packages) |
 
 ---
 
@@ -653,7 +654,7 @@ Conventions: `FR-<MODULE>-<n>` [priority]. Every **P0** requirement is test-firs
 
 Rules: PHI never appears in logs or analytics; identifiers are encrypted with keys managed outside the DB; attachments are referenced, not embedded; deletes are tombstoned.
 
-**Clinical record strategy.** The platform's own Postgres is the authoritative clinical record (needed for offline sync). FHIR R4 mapping (FR-EHR) provides portability and optional integration with an external EHR. A deployment that already runs OpenMRS/OpenEMR/Bahmni can connect it as an external system while Telafiya remains the source of truth for clinic-synced data.
+**Clinical record strategy.** The platform's own Postgres is the authoritative clinical record (needed for offline sync). FHIR R4 mapping (FR-EHR) provides portability and optional integration with an external EHR. A deployment that already runs OpenMRS/OpenEMR/Bahmni can connect it as an external system while DoctorOnCall remains the source of truth for clinic-synced data.
 
 ---
 
@@ -1156,7 +1157,8 @@ Full research: [`docs/research/05-naming.md`](research/05-naming.md).
 
 | Name | Meaning | Note |
 | --- | --- | --- |
-| **Telafiya** ⭐ | tele + *lafiya* (Hausa: health) | Recommended; no exact conflict found |
+| **DoctorOnCall** ⭐ | Product owner's chosen name (repo, packages `@doctoroncall/*`) | Adopted 2027-01-01; trademark/domain checks still required (see research §2 on OnCall Health) |
+| Telafiya | tele + *lafiya* (Hausa: health) | Earlier recommendation; superseded by DoctorOnCall |
 | Itoju | Yoruba: care | Shortlist |
 | Kula | Hausa: to care for | Shortlist |
 | Jinya | Hausa: treatment | Shortlist |
@@ -1164,7 +1166,7 @@ Full research: [`docs/research/05-naming.md`](research/05-naming.md).
 | Sannu | Hausa: hello | Shortlist |
 | onCall | current codename | Conflicts with OnCall Health; internal only |
 
-Next step: pick a favourite → trademark/domain/app-store checks → native-speaker meaning review.
+DoctorOnCall adopted by the product owner (2027-01-01). Remaining: trademark/domain/app-store checks and a native-speaker meaning review.
 
 ---
 

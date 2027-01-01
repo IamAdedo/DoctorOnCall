@@ -2,6 +2,10 @@
 
 Date: 2026-12-20.
 
+> **Decision (2027-01-01):** the product owner adopted **DoctorOnCall** as the product,
+> repository and package (`@doctoroncall/*`) name. The Telafiya recommendation below is
+> superseded and retained as a researched alternative.
+
 ## 1. Method
 
 Short, pronounceable across English and major Nigerian languages, meaningful or
@@ -35,10 +39,10 @@ app stores and domain registrars is required.
 Keep-in-mind: any name containing "Lafiya" or "Ilera" inherits those names' existing
 associations.
 
-## 4. Recommendation
+## 4. Recommendation (superseded 2027-01-01 by DoctorOnCall)
 
-**Telafiya** as the working name, with **onCall** retained only as an internal
-codename if desired.
+Originally recommended: **Telafiya** as the working name, with **onCall** retained only
+as an internal codename if desired.
 
 Why:
 - It says what it is (telemedicine) and where it is for (Hausa "lafiya" = health).
@@ -52,6 +56,6 @@ Alternative if a shorter name is preferred: **Itoju**.
 
 ## 5. Next steps
 
-- [ ] Product owner picks a favourite from the shortlist.
+- [x] Product owner picked **DoctorOnCall** (2027-01-01) - product, repo and packages renamed.
 - [ ] Trademark search (Nigeria) + app-store name check + domain check (.com, .ng, .health).
 - [ ] Verify no negative meaning in Hausa/Yoruba/Igbo/Pidgin with native speakers.

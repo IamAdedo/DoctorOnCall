@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADRs)
 
-Short, numbered records of the significant decisions behind Telafiya. Format based on
+Short, numbered records of the significant decisions behind DoctorOnCall. Format based on
 Michael Nygard's template: **Context → Decision → Consequences**, with alternatives.
 
 | ADR | Decision | Status |

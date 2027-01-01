@@ -14,7 +14,7 @@ for US practice management, Bahmni for hospitals, HAPI FHIR as an interoperabili
 
 ## Decision
 
-- Telafiya's PostgreSQL record core is the **system of record** for clinical data.
+- DoctorOnCall's PostgreSQL record core is the **system of record** for clinical data.
 - Add a **FHIR R4 interoperability layer**: mappings for `Patient`, `Encounter`,
   `Observation`, `ServiceRequest`, `DiagnosticReport`, `MedicationRequest`,
   `Practitioner`, `Organization`, with validated export/import bundles.

@@ -1,18 +1,18 @@
-name: telafiya-dev
+name: doctoroncall-dev
 
 services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: telafiya
-      POSTGRES_PASSWORD: telafiya
-      POSTGRES_DB: telafiya
+      POSTGRES_USER: doctoroncall
+      POSTGRES_PASSWORD: doctoroncall
+      POSTGRES_DB: doctoroncall
     ports:
       - '5432:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U telafiya']
+      test: ['CMD-SHELL', 'pg_isready -U doctoroncall']
       interval: 5s
       timeout: 5s
       retries: 10
@@ -26,8 +26,8 @@ services:
     image: minio/minio
     command: server /data --console-address ":9001"
     environment:
-      MINIO_ROOT_USER: telafiya
-      MINIO_ROOT_PASSWORD: telafiya-dev-secret
+      MINIO_ROOT_USER: doctoroncall
+      MINIO_ROOT_PASSWORD: doctoroncall-dev-secret
     ports:
       - '9000:9000'
       - '9001:9001'
