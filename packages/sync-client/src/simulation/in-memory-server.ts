@@ -10,7 +10,7 @@ import type { SyncTransport } from '../client.js';
 import type { Snapshot } from './local-mirror.js';
 
 /**
- * Reference fake server implementing the sync protocol semantics (PRD Section 10) -
+ * Reference in-memory server implementing the sync protocol semantics (PRD Section 10) -
  * used by the simulation harness to prove client invariants, and as executable
  * documentation for the real API implementation:
  *
@@ -20,7 +20,7 @@ import type { Snapshot } from './local-mirror.js';
  * - Pull returns a gapless, ordered feed (serverVersion 1..N) with pagination.
  */
 
-export interface FakeServerStats {
+export interface InMemoryServerStats {
   applied: number;
   conflicts: number;
   rejected: number;
@@ -39,8 +39,8 @@ function keyOf(entityType: string, entityId: string): string {
 
 type PullArgs = Parameters<SyncTransport['pull']>[0];
 
-export class FakeSyncServer implements SyncTransport {
-  readonly stats: FakeServerStats = { applied: 0, conflicts: 0, rejected: 0, processedOps: 0 };
+export class InMemorySyncServer implements SyncTransport {
+  readonly stats: InMemoryServerStats = { applied: 0, conflicts: 0, rejected: 0, processedOps: 0 };
   private readonly entities = new Map<string, ServerEntity>();
   private readonly changeLog: SyncChange[] = [];
   private readonly processed = new Map<string, SyncOpResult>();

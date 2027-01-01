@@ -1,6 +1,6 @@
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { FakeSyncServer } from './fake-server.js';
+import { InMemorySyncServer } from './in-memory-server.js';
 import { createSimDevices, runScenario, type SimCommand } from './harness.js';
 
 const commandArb: fc.Arbitrary<SimCommand> = fc.record({
@@ -22,7 +22,7 @@ describe('sync simulation - randomized invariants (properties)', () => {
         fc.array(commandArb, { maxLength: 12 }),
         fc.array(commandArb, { maxLength: 12 }),
         async (commandsA, commandsB) => {
-          const server = new FakeSyncServer();
+          const server = new InMemorySyncServer();
           const [a, b] = createSimDevices(server);
 
           await runScenario([a, b], commandsA, commandsB);

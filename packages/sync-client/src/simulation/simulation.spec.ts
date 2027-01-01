@@ -1,6 +1,6 @@
 import { createOperation } from '../operations.js';
 import { describe, expect, it } from 'vitest';
-import { FakeSyncServer } from './fake-server.js';
+import { InMemorySyncServer } from './in-memory-server.js';
 import { createSimDevices, SimDevice } from './harness.js';
 
 /**
@@ -10,7 +10,7 @@ import { createSimDevices, SimDevice } from './harness.js';
  */
 describe('sync simulation - deterministic invariants', () => {
   it('concurrent creates converge to the first-pushed winner; the loser is preserved as a conflict', async () => {
-    const server = new FakeSyncServer();
+    const server = new InMemorySyncServer();
     const [a, b] = createSimDevices(server);
 
     await a.execute({ entity: 0, kind: 'create', name: 'Adaeze Obi', syncAfter: false });
@@ -27,7 +27,7 @@ describe('sync simulation - deterministic invariants', () => {
   });
 
   it('a stale update after a delete does not resurrect the entity (tombstone safety)', async () => {
-    const server = new FakeSyncServer();
+    const server = new InMemorySyncServer();
     const [a, b] = createSimDevices(server);
 
     await a.execute({ entity: 0, kind: 'create', name: 'Adaeze Obi', syncAfter: true });
@@ -47,7 +47,7 @@ describe('sync simulation - deterministic invariants', () => {
   });
 
   it('replaying the same push batch is idempotent server-side (no double-apply)', async () => {
-    const server = new FakeSyncServer();
+    const server = new InMemorySyncServer();
     const op = createOperation(
       {
         deviceId: 'dev_a',
@@ -74,7 +74,7 @@ describe('sync simulation - deterministic invariants', () => {
   });
 
   it('pulls large backlogs across small pages without skipping changes', async () => {
-    const server = new FakeSyncServer();
+    const server = new InMemorySyncServer();
     const [a] = createSimDevices(server);
     const b = new SimDevice('dev_b', server, { pullBatchSize: 3 });
 
