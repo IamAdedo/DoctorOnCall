@@ -206,6 +206,9 @@ importers:
       '@doctoroncall/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@doctoroncall/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
       '@nestjs/common':
         specifier: ^12.7.3
         version: 12.7.3(reflect-metadata@0.2.2)(rxjs@7.8.2)
