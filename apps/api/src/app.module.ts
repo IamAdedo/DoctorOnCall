@@ -6,12 +6,13 @@ import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { PatientsModule } from './patients/patients.module';
 import { SyncModule } from './sync/sync.module';
+import { TriageModule } from './triage/triage.module';
 import { AuthGuard } from './auth/auth.guard';
 import { PermissionsGuard } from './auth/permissions.guard';
 import { PrismaService } from './prisma/prisma.service';
 
 @Module({
-  imports: [PrismaModule, AuthModule, SyncModule, PatientsModule],
+  imports: [PrismaModule, AuthModule, SyncModule, PatientsModule, TriageModule],
   controllers: [HealthController],
   providers: [
     // Global guards (FR-AUTH-04/05): authenticate first, then enforce the
