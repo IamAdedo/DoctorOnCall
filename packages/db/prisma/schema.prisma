@@ -198,6 +198,7 @@ model TriageSession {
   createdAt           DateTime               @default(now())
   updatedAt           DateTime               @updatedAt
   answers             TriageAnswer[]
+  consultations       Consultation[]
 
   @@index([patientId])
   @@index([status])
@@ -217,6 +218,63 @@ model TriageAnswer {
 
   @@unique([sessionId, sequence])
   @@index([sessionId])
+}
+
+/// Asynchronous consultation encounter (FR-CON-01..07). Urgency is inherited
+/// from the originating triage outcome when created from a triage session.
+model Consultation {
+  id              String         @id @default(uuid()) @db.Uuid
+  patientId       String?
+  triageSessionId String?
+  triageSession   TriageSession? @relation(fields: [triageSessionId], references: [id], onDelete: SetNull)
+  clinicianId     String?
+  status          String         @default("open")
+  urgency         String         @default("routine")
+  chiefComplaint  String?
+  channel         String         @default("api")
+  createdByUserId String?
+  assignedAt      DateTime?
+  firstResponseAt DateTime?
+  closedAt        DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  messages        ConsultationMessage[]
+  notes           ConsultationNote[]
+
+  @@index([status, urgency])
+  @@index([patientId])
+  @@index([clinicianId])
+}
+
+/// One turn in a consultation conversation, from any channel (FR-CON-02).
+model ConsultationMessage {
+  id             String       @id @default(uuid()) @db.Uuid
+  consultationId String       @db.Uuid
+  consultation   Consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+  senderUserId   String?
+  senderRole     String
+  body           String
+  createdAt      DateTime     @default(now())
+
+  @@index([consultationId, createdAt])
+}
+
+/// Signed structured clinical note (FR-CON-04). Immutable once signed;
+/// amendments create a new note linked via supersedesNoteId.
+model ConsultationNote {
+  id               String       @id @default(uuid()) @db.Uuid
+  consultationId   String       @db.Uuid
+  consultation     Consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+  clinicianId      String
+  subjective       String?
+  objective        String?
+  assessment       String?
+  plan             String?
+  supersedesNoteId String?
+  signedAt         DateTime     @default(now())
+  createdAt        DateTime     @default(now())
+
+  @@index([consultationId, signedAt])
 }
 
 /// Idempotency ledger: one stored result per client operation id (FR-SYNC-05).
