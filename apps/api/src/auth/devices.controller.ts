@@ -1,8 +1,8 @@
-import { Body, Controller, Get, HttpCode, Param, Post, Req, UseGuards } from '@nestjs/common';
-import { AuthGuard, type AuthenticatedRequest } from './auth.guard';
+import { Body, Controller, Get, HttpCode, Param, Post, Req } from '@nestjs/common';
+import type { AuthenticatedRequest } from './auth.guard';
 import { DevicesService } from './devices.service';
 
-@UseGuards(AuthGuard)
+// Authentication is enforced by the global AuthGuard (AppModule).
 @Controller('devices')
 export class DevicesController {
   constructor(private readonly devicesService: DevicesService) {}

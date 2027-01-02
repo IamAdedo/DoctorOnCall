@@ -1,16 +1,23 @@
 import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
 import { HealthController } from './health/health.controller';
 import { READINESS_CHECKS, type ReadinessCheck } from './health/readiness';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { PatientsModule } from './patients/patients.module';
 import { SyncModule } from './sync/sync.module';
+import { AuthGuard } from './auth/auth.guard';
+import { PermissionsGuard } from './auth/permissions.guard';
 import { PrismaService } from './prisma/prisma.service';
 
 @Module({
   imports: [PrismaModule, AuthModule, SyncModule, PatientsModule],
   controllers: [HealthController],
   providers: [
+    // Global guards (FR-AUTH-04/05): authenticate first, then enforce the
+    // RBAC permission declared by @RequirePermission on the route.
+    { provide: APP_GUARD, useClass: AuthGuard },
+    { provide: APP_GUARD, useClass: PermissionsGuard },
     {
       provide: READINESS_CHECKS,
       useFactory: (prisma: PrismaService): ReadinessCheck[] => {

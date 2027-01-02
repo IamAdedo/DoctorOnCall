@@ -2,6 +2,7 @@ import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { PostgreSqlContainer, type StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import { execFileSync } from 'node:child_process';
+import { generateKeyPairSync } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import request from 'supertest';
@@ -20,12 +21,18 @@ describe('FR-PAT patient registration (Postgres integration)', () => {
   let app: INestApplication;
   let prisma: PrismaService;
   let container: StartedPostgreSqlContainer;
+  let authHeader = '';
 
   beforeAll(async () => {
     container = await new PostgreSqlContainer('postgres:16-alpine').start();
     const connectionUri = container.getConnectionUri();
     process.env.DATABASE_URL = connectionUri;
     process.env.NIN_ENCRYPTION_KEY = TEST_NIN_KEY;
+    const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+    process.env.AUTH_PRIVATE_KEY_PEM = privateKey
+      .export({ type: 'pkcs8', format: 'pem' })
+      .toString();
+    process.env.AUTH_PUBLIC_KEY_PEM = publicKey.export({ type: 'spki', format: 'pem' }).toString();
 
     const candidates = [
       path.resolve(process.cwd(), '../../packages/db'),
@@ -52,6 +59,14 @@ describe('FR-PAT patient registration (Postgres integration)', () => {
   beforeEach(async () => {
     await prisma.patient.deleteMany({});
     await prisma.auditEvent.deleteMany({});
+    await prisma.$executeRaw`TRUNCATE "RefreshToken", "OtpChallenge", "User" RESTART IDENTITY CASCADE`;
+    // Authenticate once per test (global guard + patient:create permission).
+    const phone = '+2348033456789';
+    const requested = await request(app.getHttpServer()).post('/auth/otp/request').send({ phone });
+    const verified = await request(app.getHttpServer())
+      .post('/auth/otp/verify')
+      .send({ phone, code: requested.body.devCode });
+    authHeader = `Bearer ${verified.body.accessToken}`;
   });
 
   const basePatient = {
@@ -61,7 +76,10 @@ describe('FR-PAT patient registration (Postgres integration)', () => {
   };
 
   async function create(body: Record<string, unknown>) {
-    return request(app.getHttpServer()).post('/patients').send(body);
+    return request(app.getHttpServer())
+      .post('/patients')
+      .set('Authorization', authHeader)
+      .send(body);
   }
 
   it('registers a patient and returns the stored record', async () => {
@@ -118,6 +136,8 @@ describe('FR-PAT patient registration (Postgres integration)', () => {
   });
 
   it('validates input at the boundary', async () => {
+    const unauthenticated = await request(app.getHttpServer()).post('/patients').send(basePatient);
+    expect(unauthenticated.status).toBe(401);
     expect((await create({ ...basePatient, phone: '08033456789' })).status).toBe(400);
     expect((await create({ ...basePatient, nin: '12345' })).status).toBe(400);
     expect((await create({ phone: '+2348033456789' })).status).toBe(400);
@@ -127,20 +147,28 @@ describe('FR-PAT patient registration (Postgres integration)', () => {
     const created = await create(basePatient);
     await create({ fullName: 'Musa Bello', phone: '+234905551234', language: 'ha' });
 
-    const byName = await request(app.getHttpServer()).get('/patients?search=ada');
+    const byName = await request(app.getHttpServer())
+      .get('/patients?search=ada')
+      .set('Authorization', authHeader);
     expect(byName.status).toBe(200);
     expect(byName.body.patients).toHaveLength(1);
     expect(byName.body.patients[0].fullName).toBe('Adaeze Obi');
 
-    const byPhone = await request(app.getHttpServer()).get('/patients?search=+234905551234');
+    const byPhone = await request(app.getHttpServer())
+      .get('/patients?search=+234905551234')
+      .set('Authorization', authHeader);
     expect(byPhone.body.patients).toHaveLength(1);
     expect(byPhone.body.patients[0].fullName).toBe('Musa Bello');
 
-    const byId = await request(app.getHttpServer()).get(`/patients/${created.body.patient.id}`);
+    const byId = await request(app.getHttpServer())
+      .get(`/patients/${created.body.patient.id}`)
+      .set('Authorization', authHeader);
     expect(byId.status).toBe(200);
     expect(byId.body.fullName).toBe('Adaeze Obi');
 
-    const missing = await request(app.getHttpServer()).get('/patients/pat_missing');
+    const missing = await request(app.getHttpServer())
+      .get('/patients/pat_missing')
+      .set('Authorization', authHeader);
     expect(missing.status).toBe(404);
   });
 });

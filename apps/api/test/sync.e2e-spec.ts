@@ -2,6 +2,7 @@ import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { PostgreSqlContainer, type StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import { execFileSync } from 'node:child_process';
+import { generateKeyPairSync } from 'node:crypto';
 import path from 'node:path';
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -37,11 +38,17 @@ describe('FR-SYNC server endpoints (Postgres integration)', () => {
   let app: INestApplication;
   let prisma: PrismaService;
   let container: StartedPostgreSqlContainer;
+  let authHeader = '';
 
   beforeAll(async () => {
     container = await new PostgreSqlContainer('postgres:16-alpine').start();
     const connectionUri = container.getConnectionUri();
     process.env.DATABASE_URL = connectionUri;
+    const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+    process.env.AUTH_PRIVATE_KEY_PEM = privateKey
+      .export({ type: 'pkcs8', format: 'pem' })
+      .toString();
+    process.env.AUTH_PUBLIC_KEY_PEM = publicKey.export({ type: 'spki', format: 'pem' }).toString();
 
     // Vitest runs with the package dir (apps/api) as cwd under pnpm/turbo.
     const { existsSync } = await import('node:fs');
@@ -70,6 +77,14 @@ describe('FR-SYNC server endpoints (Postgres integration)', () => {
   beforeEach(async () => {
     // Restart the identity sequence too, so serverVersion assertions are exact.
     await prisma.$executeRaw`TRUNCATE "ProcessedOperation", "SyncChangeLog", "SyncEntity" RESTART IDENTITY`;
+    await prisma.$executeRaw`TRUNCATE "RefreshToken", "OtpChallenge", "User" RESTART IDENTITY CASCADE`;
+    // Authenticate once per test (global guard, FR-AUTH-04): OTP login as a patient.
+    const phone = '+2348033456789';
+    const requested = await request(app.getHttpServer()).post('/auth/otp/request').send({ phone });
+    const verified = await request(app.getHttpServer())
+      .post('/auth/otp/verify')
+      .send({ phone, code: requested.body.devCode });
+    authHeader = `Bearer ${verified.body.accessToken}`;
   });
 
   async function push(
@@ -77,16 +92,27 @@ describe('FR-SYNC server endpoints (Postgres integration)', () => {
   ): Promise<{ status: number; body: any }> {
     return request(app.getHttpServer())
       .post('/sync/push')
+      .set('Authorization', authHeader)
       .send({ deviceId: 'dev_test', operations });
   }
 
   async function pull(cursor: number, limit: number): Promise<any> {
-    const res = await request(app.getHttpServer()).get(
-      `/sync/pull?cursor=${cursor}&limit=${limit}`,
-    );
+    const res = await request(app.getHttpServer())
+      .get(`/sync/pull?cursor=${cursor}&limit=${limit}`)
+      .set('Authorization', authHeader);
     expect(res.status).toBe(200);
     return res.body;
   }
+
+  it('rejects unauthenticated push and pull (FR-AUTH-04)', async () => {
+    const unauthenticatedPush = await request(app.getHttpServer())
+      .post('/sync/push')
+      .send({ deviceId: 'dev_test', operations: [operation()] });
+    expect(unauthenticatedPush.status).toBe(401);
+
+    const unauthenticatedPull = await request(app.getHttpServer()).get('/sync/pull?cursor=0');
+    expect(unauthenticatedPull.status).toBe(401);
+  });
 
   it('applies a create, replays idempotently, and serves the change on pull', async () => {
     const op = operation();
@@ -168,10 +194,15 @@ describe('FR-SYNC server endpoints (Postgres integration)', () => {
   });
 
   it('validates requests at the boundary', async () => {
-    const badPush = await request(app.getHttpServer()).post('/sync/push').send({});
+    const badPush = await request(app.getHttpServer())
+      .post('/sync/push')
+      .set('Authorization', authHeader)
+      .send({});
     expect(badPush.status).toBe(400);
 
-    const badPull = await request(app.getHttpServer()).get('/sync/pull?cursor=-1');
+    const badPull = await request(app.getHttpServer())
+      .get('/sync/pull?cursor=-1')
+      .set('Authorization', authHeader);
     expect(badPull.status).toBe(400);
   });
 });
