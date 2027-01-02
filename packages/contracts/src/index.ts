@@ -50,6 +50,26 @@ export {
 } from './sync.js';
 export { deviceEnrollRequestSchema, deviceEnrollResponseSchema } from './device.js';
 export type { DeviceEnrollRequest, DeviceEnrollResponse } from './device.js';
+export {
+  answerTriageRequestSchema,
+  publishTriageTemplateRequestSchema,
+  publishTriageTemplateResponseSchema,
+  startTriageSessionRequestSchema,
+  triageAnswerRecordSchema,
+  triageOutcomeResultSchema,
+  triageSessionDetailSchema,
+  triageSessionResponseSchema,
+} from './triage-session.js';
+export type {
+  AnswerTriageRequest,
+  PublishTriageTemplateRequest,
+  PublishTriageTemplateResponse,
+  StartTriageSessionRequest,
+  TriageAnswerRecord,
+  TriageOutcomeResult,
+  TriageSessionDetail,
+  TriageSessionResponse,
+} from './triage-session.js';
 export type {
   SyncAckRequest,
   SyncChange,
