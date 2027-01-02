@@ -8,5 +8,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.spec.ts', 'test/**/*.e2e-spec.ts'],
+    // Argon2id password hashing dominates the lockout integration test.
+    testTimeout: 30_000,
   },
 });
