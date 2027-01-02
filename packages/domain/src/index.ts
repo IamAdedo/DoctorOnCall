@@ -66,6 +66,19 @@ export type {
   PatientIdentityInput,
   StoredPatientIdentity,
 } from './patients/dedupe.js';
+export {
+  assertTransition,
+  canTransitionConsultation,
+  ConsultationTransitionError,
+  isTerminalConsultationStatus,
+  nextStatusAfterMessage,
+} from './consultations/lifecycle.js';
+export {
+  ACTIVE_QUEUE_STATUSES,
+  compareQueueItems,
+  sortConsultationQueue,
+} from './consultations/queue.js';
+export type { QueueItem } from './consultations/queue.js';
 export { classifySms } from './sms/segmentation.js';
 export type { SmsClassification, SmsEncoding } from './sms/segmentation.js';
 export {
