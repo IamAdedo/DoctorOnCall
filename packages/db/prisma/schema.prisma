@@ -158,6 +158,67 @@ model SyncChangeLog {
   @@index([entityType, entityId])
 }
 
+/// Immutable published triage template versions (FR-TRI-03). `definition` is the
+/// full authored template JSON validated by the domain before publishing.
+model TriageTemplateVersion {
+  id            String   @id @default(uuid()) @db.Uuid
+  templateId    String
+  version       Int
+  status        String   @default("published")
+  definition    Json
+  publishedAt   DateTime @default(now())
+  createdAt     DateTime @default(now())
+  sessions      TriageSession[]
+
+  @@unique([templateId, version])
+  @@index([templateId, status])
+}
+
+/// A patient's run through one pinned template version (FR-TRI-04).
+/// The id is client-generatable so offline sessions keep identity through sync.
+model TriageSession {
+  id                  String                 @id
+  patientId           String?
+  templateId          String
+  templateVersion     Int
+  triageTemplateVersionId String?            @db.Uuid
+  templateVersionRef  TriageTemplateVersion? @relation(fields: [triageTemplateVersionId], references: [id], onDelete: SetNull)
+  status              String                 @default("in_progress")
+  currentNodeId       String
+  urgencyFloor        String?
+  escalations         Json                   @default("[]")
+  outcomeId           String?
+  outcomeUrgency      String?
+  baseUrgency         String?
+  adviceKey           String?
+  referralRequired    Boolean?
+  escalated           Boolean?
+  createdByUserId     String?
+  completedAt         DateTime?
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+  answers             TriageAnswer[]
+
+  @@index([patientId])
+  @@index([status])
+  @@index([templateId, templateVersion])
+}
+
+/// One submitted answer in sequence order (FR-TRI-08 auditability).
+model TriageAnswer {
+  id          String        @id @default(uuid()) @db.Uuid
+  sessionId   String
+  session     TriageSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  nodeId      String
+  value       Json
+  sequence    Int
+  answeredAt  DateTime?
+  createdAt   DateTime      @default(now())
+
+  @@unique([sessionId, sequence])
+  @@index([sessionId])
+}
+
 /// Idempotency ledger: one stored result per client operation id (FR-SYNC-05).
 model ProcessedOperation {
   opId      String   @id
