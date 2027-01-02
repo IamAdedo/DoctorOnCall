@@ -223,7 +223,7 @@ model TriageAnswer {
 /// Asynchronous consultation encounter (FR-CON-01..07). Urgency is inherited
 /// from the originating triage outcome when created from a triage session.
 model Consultation {
-  id              String         @id @default(uuid()) @db.Uuid
+  id              String         @id @default(uuid())
   patientId       String?
   triageSessionId String?
   triageSession   TriageSession? @relation(fields: [triageSessionId], references: [id], onDelete: SetNull)
@@ -249,7 +249,7 @@ model Consultation {
 /// One turn in a consultation conversation, from any channel (FR-CON-02).
 model ConsultationMessage {
   id             String       @id @default(uuid()) @db.Uuid
-  consultationId String       @db.Uuid
+  consultationId String
   consultation   Consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
   senderUserId   String?
   senderRole     String
@@ -263,7 +263,7 @@ model ConsultationMessage {
 /// amendments create a new note linked via supersedesNoteId.
 model ConsultationNote {
   id               String       @id @default(uuid()) @db.Uuid
-  consultationId   String       @db.Uuid
+  consultationId   String
   consultation     Consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
   clinicianId      String
   subjective       String?
