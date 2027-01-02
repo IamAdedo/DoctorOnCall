@@ -70,6 +70,30 @@ export type {
   TriageSessionDetail,
   TriageSessionResponse,
 } from './triage-session.js';
+export {
+  assignConsultationRequestSchema,
+  consultationDetailSchema,
+  consultationMessageCreateSchema,
+  consultationMessageResponseSchema,
+  consultationNoteCreateSchema,
+  consultationNoteResponseSchema,
+  consultationResponseSchema,
+  consultationStatusSchema,
+  createConsultationRequestSchema,
+  transitionConsultationRequestSchema,
+} from './consultation.js';
+export type {
+  AssignConsultationRequest,
+  ConsultationDetail,
+  ConsultationMessageCreate,
+  ConsultationMessageResponse,
+  ConsultationNoteCreate,
+  ConsultationNoteResponse,
+  ConsultationResponse,
+  ConsultationStatus,
+  CreateConsultationRequest,
+  TransitionConsultationRequest,
+} from './consultation.js';
 export type {
   SyncAckRequest,
   SyncChange,
